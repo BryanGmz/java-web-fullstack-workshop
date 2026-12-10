@@ -1,0 +1,55 @@
+@startuml modelo_conceptual
+' Modelo conceptual de BiblioQ (parcial): sin tipos ni llaves foráneas
+!pragma layout smetana
+skinparam shadowing false
+hide circle
+hide methods
+
+class Socio {
+  nombre
+  cui
+  correo
+}
+class Bibliotecario {
+  nombre
+}
+class Libro {
+  isbn
+  titulo
+  anio
+}
+class Autor {
+  nombre
+}
+class Copia {
+  codigoInventario
+  estado
+}
+class Sede {
+  nombre
+}
+class Prestamo {
+  fecha
+  vencimiento
+  estado
+}
+class Multa {
+  diasAtraso
+  monto
+  estado
+}
+class Reserva {
+  fecha
+  estado
+}
+
+Socio "1" -- "0..*" Prestamo : solicita >
+Bibliotecario "1" -- "0..*" Prestamo : registra >
+Prestamo "0..*" -- "1..3" Copia : incluye >
+Libro "1" -- "1..*" Copia : tiene >
+Libro "1..*" -- "1..*" Autor : escrito por >
+Copia "0..*" -- "1" Sede : pertenece a >
+Prestamo "1" -- "0..*" Multa : genera >
+Socio "1" -- "0..*" Reserva : hace >
+Reserva "0..*" -- "1" Libro : de >
+@enduml

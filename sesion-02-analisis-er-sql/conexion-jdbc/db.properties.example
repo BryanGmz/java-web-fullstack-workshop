@@ -1,0 +1,4 @@
+# Copiar como db.properties y poner la contraseña real (no se sube al repo)
+db.url=jdbc:mysql://localhost:3306/biblioq?serverTimezone=America/Guatemala
+db.user=biblioq_app
+db.password=CAMBIAR

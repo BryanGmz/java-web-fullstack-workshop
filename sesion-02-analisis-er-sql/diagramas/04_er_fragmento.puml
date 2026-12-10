@@ -1,0 +1,44 @@
+@startchen er_fragmento
+' E/R en notación de Chen. Requiere PlantUML 1.2024 o superior.
+!pragma layout smetana
+entity SOCIO {
+  Cui <<key>>
+  Nombre
+  Correo
+}
+entity PRESTAMO {
+  Numero <<key>>
+  Fecha
+  Vencimiento
+  Estado
+}
+entity COPIA {
+  CodigoInventario <<key>>
+  Estado
+}
+entity LIBRO {
+  Isbn <<key>>
+  Titulo
+}
+entity AUTOR {
+  Nombre
+}
+relationship SOLICITA {
+}
+relationship INCLUYE {
+  FechaDevolucion
+}
+relationship TIENE {
+}
+relationship ESCRIBE {
+  Orden
+}
+SOCIO -1- SOLICITA
+SOLICITA -N- PRESTAMO
+PRESTAMO -M- INCLUYE
+INCLUYE -N- COPIA
+LIBRO -1- TIENE
+TIENE -N- COPIA
+LIBRO -M- ESCRIBE
+ESCRIBE -N- AUTOR
+@endchen

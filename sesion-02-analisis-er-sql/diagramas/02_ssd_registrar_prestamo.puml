@@ -1,0 +1,20 @@
+@startuml ssd_registrar_prestamo
+' SSD de CU-04 Registrar préstamo
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+
+actor "Bibliotecario" as B
+participant ":BiblioQ" as Sis
+
+B -> Sis : iniciarPrestamo(cuiSocio)
+Sis --> B : datosSocio, copiasPrestadas, multasPendientes
+
+loop por cada copia (máximo 3 en total)
+  B -> Sis : agregarCopia(codigoInventario)
+  Sis --> B : titulo, sede, fechaVencimiento
+end
+
+B -> Sis : confirmarPrestamo()
+Sis --> B : numeroPrestamo, comprobante
+@enduml

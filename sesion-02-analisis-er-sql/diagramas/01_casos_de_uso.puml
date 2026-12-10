@@ -1,0 +1,38 @@
+@startuml casos_de_uso
+' Casos de uso de BiblioQ (parcial)
+!pragma layout smetana
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Visitante" as V
+actor "Socio" as S
+actor "Bibliotecario" as B
+actor "Administrador" as A
+
+rectangle "BiblioQ" {
+  usecase "CU-01 Registrarse como socio" as CU01
+  usecase "CU-02 Iniciar sesión" as CU02
+  usecase "CU-03 Verificar socio" as CU03
+  usecase "CU-04 Registrar préstamo" as CU04
+  usecase "CU-05 Registrar devolución" as CU05
+  usecase "CU-06 Renovar préstamo" as CU06
+  usecase "CU-07 Reservar libro" as CU07
+  usecase "CU-08 Gestionar catálogo" as CU08
+  usecase "CU-09 Gestionar bibliotecarios" as CU09
+  usecase "Generar multa" as GM
+}
+
+V --> CU01
+S --> CU02
+S --> CU06
+S --> CU07
+B --> CU02
+B --> CU03
+B --> CU04
+B --> CU05
+B --> CU08
+A --> CU02
+A --> CU09
+CU05 <.. GM : <<extend>>\n(si hay atraso)
+@enduml
