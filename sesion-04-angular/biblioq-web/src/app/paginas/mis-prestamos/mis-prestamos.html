@@ -1,0 +1,29 @@
+<h2 class="mb-3">Mis préstamos</h2>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@for (p of prestamos(); track p.id) {
+  <div class="card mb-2">
+    <div class="card-body">
+      <div class="d-flex justify-content-between">
+        <strong>Préstamo #{{ p.id }}</strong>
+        <span class="badge" [class.text-bg-success]="p.estado === 'DEVUELTO'"
+              [class.text-bg-primary]="p.estado === 'ACTIVO'"
+              [class.text-bg-danger]="p.estado === 'ATRASADO'">{{ p.estado }}</span>
+      </div>
+      <div class="text-muted small">
+        Prestado el {{ p.fechaPrestamo | date: 'dd/MM/yyyy HH:mm' }} ·
+        vence el {{ p.fechaVencimiento | date: 'EEEE d \'de\' MMMM' }}
+      </div>
+      <ul class="mb-0 mt-2">
+        @for (t of p.titulos; track $index) {
+          <li>{{ t }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+} @empty {
+  <p class="text-muted">No tiene préstamos registrados.</p>
+}

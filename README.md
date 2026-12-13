@@ -12,8 +12,8 @@ El enunciado, el programa y las diapositivas están en el espacio del curso en T
 |---|---|---|
 | 1 | Lun 7 dic | [Git, enums y streams](sesion-01-git-enums-streams/) |
 | 2 | Mar 8 dic | [Análisis, E/R y SQL](sesion-02-analisis-er-sql/) |
-| 3 | Lun 14 dic | Backend: JDBC con DAO, Servlets REST, JWT |
-| 4 | Mar 15 dic | Angular |
+| 3 | Lun 14 dic | [Backend: Servlets, JDBC y JWT](sesion-03-backend-servlets-jwt/) |
+| 4 | Mar 15 dic | [Angular contra la API](sesion-04-angular/) |
 | 5 | Lun 21 dic | JasperReports |
 | 6 | Mar 22 dic | Taller y asesoría |
 | 7 | Lun 28 dic | Defensas |
@@ -38,6 +38,8 @@ git pull
 ```
 
 No trabaje dentro de este clon. Copie la carpeta que necesite a su repo; si modifica algo aquí, el siguiente `git pull` le va a dar conflictos.
+
+Para preparar su máquina para las sesiones 3 y 4 (Tomcat 10.1 y MySQL instalados, NetBeans o IntelliJ), siga la [guía de instalación](inicio-desde-cero/).
 
 Los proyectos Maven se corren desde su propia carpeta:
 
@@ -73,6 +75,6 @@ mysql --version
 
 ## Reglas
 
-- Nunca suba contraseñas. La configuración real va en `db.properties`, que está en `.gitignore`; se sube `db.properties.example`.
+- Nunca suba contraseñas. La configuración real va en `db.properties` o `config.properties`, que están en `.gitignore`; se sube el `.example`.
 - `main` siempre compila. Los cambios entran por rama y pull request.
 - El código de clase sirve para entender la técnica. En el proyecto se espera su propio diseño.

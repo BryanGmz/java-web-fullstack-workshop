@@ -1,0 +1,35 @@
+<h2 class="mb-3">Registrar préstamo</h2>
+
+<form [formGroup]="form" (ngSubmit)="registrar()" class="col-md-6" novalidate>
+  <div class="mb-3">
+    <label class="form-label" for="socio">Id del socio</label>
+    <input id="socio" type="number" class="form-control" formControlName="idSocio"
+           [class.is-invalid]="form.controls.idSocio.touched && form.controls.idSocio.invalid" />
+    <div class="invalid-feedback">Indique un socio válido</div>
+  </div>
+
+  <label class="form-label">Copias (máximo {{ maxCopias }})</label>
+  @for (control of codigos.controls; track $index; let i = $index) {
+    <div class="input-group mb-2">
+      <input class="form-control" placeholder="BQ-0001" [formControl]="control"
+             [class.is-invalid]="control.touched && control.invalid" />
+      <button type="button" class="btn btn-outline-danger" (click)="quitar(i)"
+              [disabled]="codigos.length === 1">Quitar</button>
+    </div>
+  }
+  <button type="button" class="btn btn-outline-secondary btn-sm mb-3" (click)="agregar()"
+          [disabled]="codigos.length >= maxCopias">Agregar copia</button>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+  @if (resultado(); as r) {
+    <div class="alert alert-success">
+      Préstamo #{{ r.idPrestamo }} registrado. Vence el {{ r.vence | date: 'dd/MM/yyyy' }}.
+    </div>
+  }
+
+  <div>
+    <button class="btn btn-primary">Registrar</button>
+  </div>
+</form>
