@@ -17,26 +17,43 @@ public class FiltroAutenticacion extends HttpFilter {
 
     public static final String ATRIBUTO_USUARIO = "usuario";
 
+    // Sin roles: pública. Se revisan en orden y lo que no aparece se niega.
     record Regla(String metodo, String prefijo, Set<Rol> roles) {
-
-        boolean aplica(String m, String ruta) {
-            return metodo.equals(m) && ruta.startsWith(prefijo);
-        }
-
-        boolean publica() {
-            return roles.isEmpty();
-        }
     }
 
-    // TODO paso 5: reglas por método y ruta. Lo que no aparece se niega.
+    private static final Set<Rol> GESTION = Set.of(Rol.ADMIN, Rol.BIBLIOTECARIO);
+
     private static final List<Regla> REGLAS = List.of(
-            new Regla("POST", "/api/auth/", Set.of()));
+            new Regla("POST", "/api/auth/login", Set.of()),
+            new Regla("GET", "/api/libros", Set.of()),
+            new Regla("GET", "/api/categorias", Set.of()),
+            new Regla("POST", "/api/libros", GESTION),
+            new Regla("PUT", "/api/libros/", GESTION),
+            new Regla("DELETE", "/api/libros/", GESTION));
 
     @Override
     protected void doFilter(HttpServletRequest req, HttpServletResponse resp, FilterChain chain)
             throws IOException, ServletException {
-        // TODO paso 5: buscar la regla; si es pública, seguir. Si no, verificar el token (401),
-        // revisar el rol (403) y guardar el usuario en el atributo ATRIBUTO_USUARIO.
+        String ruta = req.getRequestURI().substring(req.getContextPath().length());
+        Optional<Regla> regla = REGLAS.stream()
+                .filter(r -> r.metodo().equals(req.getMethod()) && ruta.startsWith(r.prefijo()))
+                .findFirst();
+
+        if (regla.isPresent() && regla.get().roles().isEmpty()) {
+            chain.doFilter(req, resp);
+            return;
+        }
+
+        Optional<UsuarioToken> usuario = leerToken(req).flatMap(Tokens::verificar);
+        if (usuario.isEmpty()) {
+            Json.error(resp, 401, "Falta el token o ya venció");
+            return;
+        }
+        if (regla.isEmpty() || !regla.get().roles().contains(usuario.get().rol())) {
+            Json.error(resp, 403, "No tiene permiso para esta operación");
+            return;
+        }
+        req.setAttribute(ATRIBUTO_USUARIO, usuario.get());
         chain.doFilter(req, resp);
     }
 
