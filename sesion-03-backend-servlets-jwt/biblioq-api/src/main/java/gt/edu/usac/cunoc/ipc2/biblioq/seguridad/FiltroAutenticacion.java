@@ -21,7 +21,7 @@ public class FiltroAutenticacion extends HttpFilter {
     record Regla(String metodo, String prefijo, Set<Rol> roles) {
     }
 
-    private static final Set<Rol> GESTION = Set.of(Rol.ADMIN, Rol.BIBLIOTECARIO);
+    private static final Set<Rol> GESTION = Set.of(Rol.ADMIN);
 
     private static final List<Regla> REGLAS = List.of(
             new Regla("POST", "/api/auth/login", Set.of()),

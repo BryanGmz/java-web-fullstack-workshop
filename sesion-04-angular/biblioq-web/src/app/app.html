@@ -1,6 +1,12 @@
 <nav class="navbar navbar-expand bg-dark navbar-dark mb-4">
   <div class="container">
-    <a class="navbar-brand" routerLink="/">BiblioQ</a>
+    <a class="navbar-brand" routerLink="/libros">BiblioQ</a>
+    @if (auth.usuario(); as u) {
+      <span class="navbar-text me-3">{{ u.nombre }} · {{ u.rol }}</span>
+      <button class="btn btn-outline-light btn-sm" (click)="salir()">Salir</button>
+    } @else {
+      <a class="btn btn-outline-light btn-sm" routerLink="/login">Iniciar sesión</a>
+    }
   </div>
 </nav>
 
