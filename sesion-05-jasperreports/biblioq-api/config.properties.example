@@ -1,0 +1,10 @@
+# Copiar como src/main/resources/config.properties y poner los valores reales (no se sube al repo)
+db.url=jdbc:mysql://localhost:3306/biblioq?serverTimezone=America/Guatemala
+db.user=biblioq_app
+db.password=PONGA_AQUI_LA_CLAVE
+db.pool.max=10
+
+jwt.secreto=CAMBIE_ESTO_POR_UNA_CADENA_LARGA_Y_ALEATORIA_DE_AL_MENOS_32_CARACTERES
+jwt.minutos=60
+
+cors.origen=http://localhost:4200

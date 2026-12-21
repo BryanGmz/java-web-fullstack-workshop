@@ -1,0 +1,40 @@
+<h2 class="mb-3">{{ id() ? 'Editar libro' : 'Nuevo libro' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="guardar()" class="col-md-6" novalidate>
+  <div class="mb-3">
+    <label class="form-label" for="isbn">ISBN</label>
+    <input id="isbn" class="form-control" formControlName="isbn" [class.is-invalid]="invalido('isbn')" />
+    <div class="invalid-feedback">10 o 13 dígitos</div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="titulo">Título</label>
+    <input id="titulo" class="form-control" formControlName="titulo" [class.is-invalid]="invalido('titulo')" />
+    <div class="invalid-feedback">Obligatorio, máximo 200 caracteres</div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="editorial">Editorial</label>
+    <input id="editorial" class="form-control" formControlName="editorial" [class.is-invalid]="invalido('editorial')" />
+    <div class="invalid-feedback">Obligatoria, máximo 100 caracteres</div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="anio">Año</label>
+    <input id="anio" type="number" class="form-control" formControlName="anio" [class.is-invalid]="invalido('anio')" />
+    <div class="invalid-feedback">Entre 1450 y 2100</div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="categoria">Categoría</label>
+    <select id="categoria" class="form-select" formControlName="idCategoria" [class.is-invalid]="invalido('idCategoria')">
+      <option [ngValue]="0" disabled>Seleccione…</option>
+      @for (c of categorias(); track c.id) {
+        <option [ngValue]="c.id">{{ c.nombre }}</option>
+      }
+    </select>
+    <div class="invalid-feedback">Seleccione una categoría</div>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+  <button class="btn btn-primary me-2">Guardar</button>
+  <a class="btn btn-outline-secondary" routerLink="/libros">Cancelar</a>
+</form>

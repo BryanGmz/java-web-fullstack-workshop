@@ -14,8 +14,8 @@ El enunciado, el programa y las diapositivas están en el espacio del curso en T
 | 2 | Mar 8 dic | [Análisis, E/R y SQL](sesion-02-analisis-er-sql/) |
 | 3 | Lun 14 dic | [Backend: Servlets, JDBC y JWT](sesion-03-backend-servlets-jwt/) |
 | 4 | Mar 15 dic | [Angular contra la API](sesion-04-angular/) |
-| 5 | Lun 21 dic | JasperReports |
-| 6 | Mar 22 dic | Taller y asesoría |
+| 5 | Lun 21 dic | [Reportes con JasperReports](sesion-05-jasperreports/) |
+| 6 | Mar 22 dic | [Taller de reportes y pre-revisión](sesion-06-taller-reportes/) |
 | 7 | Lun 28 dic | Defensas |
 | 8 | Mar 29 dic | Defensas y notas preliminares |
 

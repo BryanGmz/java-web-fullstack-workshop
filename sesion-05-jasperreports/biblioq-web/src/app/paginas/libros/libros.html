@@ -1,0 +1,40 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="m-0">Libros</h2>
+  @if (auth.tieneRol('ADMIN', 'BIBLIOTECARIO')) {
+    <a class="btn btn-success" routerLink="/libros/nuevo">Nuevo libro</a>
+  }
+</div>
+
+<form class="input-group mb-3" [formGroup]="filtro" (ngSubmit)="buscar()">
+  <input class="form-control" placeholder="Título o ISBN" formControlName="texto" />
+  <button class="btn btn-primary">Buscar</button>
+</form>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+<table class="table table-hover align-middle">
+  <thead>
+    <tr><th>ISBN</th><th>Título</th><th>Editorial</th><th>Año</th><th>Categoría</th><th></th></tr>
+  </thead>
+  <tbody>
+    @for (libro of libros(); track libro.id) {
+      <tr>
+        <td>{{ libro.isbn }}</td>
+        <td>{{ libro.titulo }}</td>
+        <td>{{ libro.editorial }}</td>
+        <td>{{ libro.anio }}</td>
+        <td>{{ libro.categoria | uppercase }}</td>
+        <td class="text-end">
+          @if (auth.tieneRol('ADMIN', 'BIBLIOTECARIO')) {
+            <a class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/libros', libro.id, 'editar']">Editar</a>
+            <button class="btn btn-sm btn-outline-danger" (click)="eliminar(libro)">Eliminar</button>
+          }
+        </td>
+      </tr>
+    } @empty {
+      <tr><td colspan="6" class="text-center text-muted">No hay libros con ese criterio</td></tr>
+    }
+  </tbody>
+</table>
