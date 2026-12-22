@@ -1,0 +1,145 @@
+<!-- Created with Jaspersoft Studio version 7.1.1.final using JasperReports Library version 7.1.1-e809d955  -->
+<jasperReport name="prestamos" language="java" dpi="72" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30" uuid="2077d4eb-283d-4306-a219-e9cf42e4cd7f">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="biblioq"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<style name="Base" default="true" fontName="DejaVu Sans" fontSize="9.0">
+		<paragraph leftIndent="3" rightIndent="3"/>
+	</style>
+	<style name="Encabezado" mode="Opaque" forecolor="#FFFFFF" backcolor="#14213D" vTextAlign="Middle" fontSize="9.0" bold="true">
+		<paragraph leftIndent="3" rightIndent="3"/>
+	</style>
+	<parameter name="DESDE" class="java.sql.Date"/>
+	<parameter name="HASTA" class="java.sql.Date"/>
+	<parameter name="GENERADO_POR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Jaspersoft Studio"]]></defaultValueExpression>
+	</parameter>
+	<query language="SQL"><![CDATA[SELECT p.fecha_prestamo, u.nombre_completo AS socio, l.titulo AS libro,
+       e.codigo_inventario AS ejemplar, p.estado, COALESCE(m.monto, 0) AS multa
+  FROM prestamo p
+  JOIN usuario u           ON u.id_usuario = p.id_socio
+  JOIN detalle_prestamo dp ON dp.id_prestamo = p.id_prestamo
+  JOIN ejemplar e          ON e.id_ejemplar = dp.id_ejemplar
+  JOIN libro l             ON l.id_libro = e.id_libro
+  LEFT JOIN multa m        ON m.id_prestamo = dp.id_prestamo AND m.id_ejemplar = dp.id_ejemplar
+ WHERE ($P{DESDE} IS NULL OR p.fecha_prestamo >= $P{DESDE})
+   AND ($P{HASTA} IS NULL OR p.fecha_prestamo < DATE_ADD($P{HASTA}, INTERVAL 1 DAY))
+ ORDER BY p.fecha_prestamo]]></query>
+	<field name="fecha_prestamo" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_prestamo"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_prestamo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="prestamo"/>
+	</field>
+	<field name="socio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_completo"/>
+		<property name="com.jaspersoft.studio.field.label" value="socio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="usuario"/>
+	</field>
+	<field name="libro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="titulo"/>
+		<property name="com.jaspersoft.studio.field.label" value="libro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="libro"/>
+	</field>
+	<field name="ejemplar" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigo_inventario"/>
+		<property name="com.jaspersoft.studio.field.label" value="ejemplar"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ejemplar"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="prestamo"/>
+	</field>
+	<field name="multa" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="multa"/>
+		<property name="com.jaspersoft.studio.field.label" value="multa"/>
+	</field>
+	<variable name="TOTAL_MULTAS" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{multa}]]></expression>
+	</variable>
+	<title height="62">
+		<element kind="staticText" uuid="693d7dc2-9961-4f1d-9247-062c2cefae7b" x="0" y="0" width="535" height="26" forecolor="#14213D" fontSize="18.0" bold="true">
+			<text><![CDATA[BiblioQ · Préstamos]]></text>
+		</element>
+		<element kind="textField" uuid="b2c851c0-0fe2-447c-8c5b-e20de97c5136" x="0" y="28" width="535" height="16" forecolor="#5B6475" fontSize="10.0">
+			<expression><![CDATA[$P{DESDE} == null && $P{HASTA} == null
+    ? "Todos los registros"
+    : "Del " + ($P{DESDE} == null ? "inicio" : new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{DESDE}))
+      + " al " + ($P{HASTA} == null ? "hoy" : new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{HASTA}))]]></expression>
+		</element>
+		<element kind="line" uuid="8e2cecba-735f-4126-88c4-fae381219454" x="0" y="50" width="535" height="1" forecolor="#F29A5C"/>
+	</title>
+	<columnHeader height="20">
+		<element kind="staticText" uuid="8a14facb-cdc8-4746-97e6-8eb9c91b839f" x="0" y="0" width="95" height="20" style="Encabezado">
+			<text><![CDATA[Fecha]]></text>
+		</element>
+		<element kind="staticText" uuid="f47a8ced-b00e-484b-a5b5-15342ac3926e" x="95" y="0" width="130" height="20" style="Encabezado">
+			<text><![CDATA[Socio]]></text>
+		</element>
+		<element kind="staticText" uuid="e0ed47da-7d3a-4b7c-8272-aa7a8d9649c8" x="225" y="0" width="150" height="20" style="Encabezado">
+			<text><![CDATA[Libro]]></text>
+		</element>
+		<element kind="staticText" uuid="3953bba1-8449-4d8d-a493-e22c520b501a" x="375" y="0" width="55" height="20" style="Encabezado">
+			<text><![CDATA[Ejemplar]]></text>
+		</element>
+		<element kind="staticText" uuid="37584cc9-1595-4774-81a0-e2561623d0a8" x="430" y="0" width="55" height="20" style="Encabezado">
+			<text><![CDATA[Estado]]></text>
+		</element>
+		<element kind="staticText" uuid="314543a2-1389-4ddc-95e1-18a72abbb268" x="485" y="0" width="50" height="20" hTextAlign="Right" style="Encabezado">
+			<text><![CDATA[Multa]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="18">
+			<element kind="textField" uuid="fd7a48c9-72d5-4049-89ed-5fa175ec6f36" x="0" y="0" width="95" height="18" pattern="dd/MM/yyyy HH:mm" vTextAlign="Middle">
+				<expression><![CDATA[$F{fecha_prestamo}]]></expression>
+			</element>
+			<element kind="textField" uuid="70b82428-d14e-429f-8635-45df76c33855" x="95" y="0" width="130" height="18" textAdjust="ScaleFont" vTextAlign="Middle">
+				<expression><![CDATA[$F{socio}]]></expression>
+			</element>
+			<element kind="textField" uuid="6a90ed14-3a43-48db-bd25-376d8172b43d" x="225" y="0" width="150" height="18" textAdjust="ScaleFont" vTextAlign="Middle">
+				<expression><![CDATA[$F{libro}]]></expression>
+			</element>
+			<element kind="textField" uuid="74a2410d-48bd-49fa-8f3a-19631d1e80d4" x="375" y="0" width="55" height="18" vTextAlign="Middle">
+				<expression><![CDATA[$F{ejemplar}]]></expression>
+			</element>
+			<element kind="textField" uuid="5f2e1153-fd07-4e7a-98ae-9dc00350d3c8" x="430" y="0" width="55" height="18" fontSize="8.0" vTextAlign="Middle">
+				<expression><![CDATA[$F{estado}]]></expression>
+			</element>
+			<element kind="textField" uuid="a270465b-214d-4f0b-9eab-77feb8b6dfc6" x="485" y="0" width="50" height="18" pattern="Q #,##0.00" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$F{multa}]]></expression>
+			</element>
+			<element kind="line" uuid="28f75198-294d-4e32-8ded-f1d46930eadb" x="0" y="17" width="535" height="1" forecolor="#E5E7EB"/>
+		</band>
+	</detail>
+	<pageFooter height="20">
+		<element kind="textField" uuid="c18f94f6-888c-42bf-8ac8-5a9f85d87a2a" x="0" y="4" width="200" height="16" forecolor="#8A93A3" fontSize="8.0">
+			<expression><![CDATA["Generado por " + $P{GENERADO_POR}]]></expression>
+		</element>
+		<element kind="textField" uuid="aef6a9c4-34e6-42bd-b31e-c80607eff5e9" x="200" y="4" width="135" height="16" forecolor="#8A93A3" fontSize="8.0" pattern="dd/MM/yyyy HH:mm">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="5719d96d-750c-46b3-8292-1e302f0abbbf" x="335" y="4" width="170" height="16" forecolor="#8A93A3" fontSize="8.0" hTextAlign="Right">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></expression>
+		</element>
+		<element kind="textField" uuid="ee91d98d-0fd8-4211-8846-fa29ad05e440" x="505" y="4" width="30" height="16" forecolor="#8A93A3" fontSize="8.0" evaluationTime="Report">
+			<expression><![CDATA[$V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="40">
+		<element kind="line" uuid="856aedca-1ac9-4f86-85c1-7968ee78c8c1" x="0" y="6" width="535" height="1" forecolor="#14213D"/>
+		<element kind="textField" uuid="549be946-d609-4778-9b3c-64d3bad94e55" x="0" y="12" width="300" height="18" bold="true">
+			<expression><![CDATA["Ejemplares prestados: " + $V{REPORT_COUNT}]]></expression>
+		</element>
+		<element kind="staticText" uuid="67e6b932-9498-436b-90f1-2ade1de4d0ad" x="335" y="12" width="120" height="18" bold="true" hTextAlign="Right">
+			<text><![CDATA[Total en multas:]]></text>
+		</element>
+		<element kind="textField" uuid="557edeb9-f716-4c20-8d02-9dece50e5b16" x="455" y="12" width="80" height="18" pattern="Q #,##0.00" bold="true" hTextAlign="Right">
+			<expression><![CDATA[$V{TOTAL_MULTAS}]]></expression>
+		</element>
+	</summary>
+	<noData height="40">
+		<element kind="staticText" uuid="3c821ec3-3e7a-4500-b314-a56b6e16b397" x="0" y="10" width="535" height="20" hTextAlign="Center">
+			<text><![CDATA[No hay préstamos en ese intervalo.]]></text>
+		</element>
+	</noData>
+</jasperReport>
