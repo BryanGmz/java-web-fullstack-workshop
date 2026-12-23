@@ -29,7 +29,10 @@ public class FiltroAutenticacion extends HttpFilter {
             new Regla("GET", "/api/categorias", Set.of()),
             new Regla("POST", "/api/libros", GESTION),
             new Regla("PUT", "/api/libros/", GESTION),
-            new Regla("DELETE", "/api/libros/", GESTION));
+            new Regla("DELETE", "/api/libros/", GESTION),
+            new Regla("GET", "/api/reportes/prestamos", GESTION),
+            new Regla("GET", "/api/reportes/carne", Set.of(Rol.SOCIO)),
+            new Regla("GET", "/api/carnes/verificar", GESTION));
 
     @Override
     protected void doFilter(HttpServletRequest req, HttpServletResponse resp, FilterChain chain)

@@ -2,6 +2,12 @@
   <div class="container">
     <a class="navbar-brand" routerLink="/libros">BiblioQ</a>
     @if (auth.usuario(); as u) {
+      @if (auth.tieneRol('ADMIN', 'BIBLIOTECARIO')) {
+        <a class="nav-link text-light me-auto" routerLink="/reportes/prestamos">Reportes</a>
+      }
+      @if (auth.tieneRol('SOCIO')) {
+        <button class="btn btn-link nav-link text-light me-auto" (click)="carne()">Mi carné</button>
+      }
       <span class="navbar-text me-3">{{ u.nombre }} · {{ u.rol }}</span>
       <button class="btn btn-outline-light btn-sm" (click)="salir()">Salir</button>
     } @else {

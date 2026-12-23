@@ -88,6 +88,11 @@
             <artifactId>jasperreports-fonts</artifactId>
             <version>${jasper.version}</version>
         </dependency>
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-barcode4j</artifactId>
+            <version>${jasper.version}</version>
+        </dependency>
     </dependencies>
 
     <build>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="carne" language="java" whenNoDataType="NoDataSection" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30">
+	<style name="Base" default="true" fontName="DejaVu Sans" fontSize="10.0"/>
+	<style name="Etiqueta" fontSize="8.0" forecolor="#8A93A3"/>
+	<parameter name="ID_SOCIO" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[4]]></defaultValueExpression>
+	</parameter>
+	<parameter name="CODIGO" class="java.lang.String">
+		<defaultValueExpression><![CDATA["S-4.PRUEBA"]]></defaultValueExpression>
+	</parameter>
+	<query language="SQL"><![CDATA[SELECT u.nombre_completo, u.username, s.cui, se.nombre AS sede, u.creado_en
+  FROM usuario u
+  JOIN socio s  ON s.id_usuario = u.id_usuario
+  JOIN sede se  ON se.id_sede = s.id_sede_registro
+ WHERE u.id_usuario = $P{ID_SOCIO}]]></query>
+	<field name="nombre_completo" class="java.lang.String"/>
+	<field name="username" class="java.lang.String"/>
+	<field name="cui" class="java.lang.String"/>
+	<field name="sede" class="java.lang.String"/>
+	<field name="creado_en" class="java.sql.Timestamp"/>
+	<detail>
+		<band height="250">
+			<element kind="rectangle" x="0" y="0" width="535" height="240" forecolor="#14213D" radius="8"/>
+			<element kind="rectangle" mode="Opaque" x="0" y="0" width="535" height="44" forecolor="#14213D" backcolor="#14213D" radius="8"/>
+			<element kind="staticText" x="16" y="8" width="380" height="28" forecolor="#FFFFFF" fontSize="16.0" bold="true" vTextAlign="Middle">
+				<text><![CDATA[BiblioQ · Carné de socio]]></text>
+			</element>
+			<element kind="staticText" x="16" y="60" width="300" height="12" style="Etiqueta">
+				<text><![CDATA[NOMBRE]]></text>
+			</element>
+			<element kind="textField" x="16" y="72" width="330" height="20" fontSize="13.0" bold="true">
+				<expression><![CDATA[$F{nombre_completo}]]></expression>
+			</element>
+			<element kind="staticText" x="16" y="100" width="150" height="12" style="Etiqueta">
+				<text><![CDATA[USUARIO]]></text>
+			</element>
+			<element kind="textField" x="16" y="112" width="150" height="16">
+				<expression><![CDATA[$F{username}]]></expression>
+			</element>
+			<element kind="staticText" x="180" y="100" width="160" height="12" style="Etiqueta">
+				<text><![CDATA[CUI]]></text>
+			</element>
+			<element kind="textField" x="180" y="112" width="160" height="16">
+				<expression><![CDATA[$F{cui}]]></expression>
+			</element>
+			<element kind="staticText" x="16" y="140" width="150" height="12" style="Etiqueta">
+				<text><![CDATA[SEDE]]></text>
+			</element>
+			<element kind="textField" x="16" y="152" width="150" height="16">
+				<expression><![CDATA[$F{sede}]]></expression>
+			</element>
+			<element kind="staticText" x="180" y="140" width="160" height="12" style="Etiqueta">
+				<text><![CDATA[SOCIO DESDE]]></text>
+			</element>
+			<element kind="textField" x="180" y="152" width="160" height="16" pattern="dd/MM/yyyy">
+				<expression><![CDATA[$F{creado_en}]]></expression>
+			</element>
+			<element kind="staticText" x="16" y="190" width="100" height="12" style="Etiqueta">
+				<text><![CDATA[CÓDIGO]]></text>
+			</element>
+			<element kind="textField" x="16" y="202" width="330" height="16" fontName="DejaVu Sans Mono" fontSize="9.0">
+				<expression><![CDATA[$P{CODIGO}]]></expression>
+			</element>
+			<element kind="component" x="375" y="60" width="140" height="140">
+				<component kind="barcode4j:QRCode">
+					<codeExpression><![CDATA[$P{CODIGO}]]></codeExpression>
+				</component>
+			</element>
+		</band>
+	</detail>
+	<noData height="30">
+		<element kind="staticText" x="0" y="0" width="535" height="20" hTextAlign="Center">
+			<text><![CDATA[No existe el socio.]]></text>
+		</element>
+	</noData>
+</jasperReport>

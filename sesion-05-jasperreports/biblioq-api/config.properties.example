@@ -8,3 +8,6 @@ jwt.secreto=CAMBIE_ESTO_POR_UNA_CADENA_LARGA_Y_ALEATORIA_DE_AL_MENOS_32_CARACTER
 jwt.minutos=60
 
 cors.origen=http://localhost:4200
+
+# Clave para firmar los códigos de los QR (otra distinta a la del JWT)
+qr.secreto=CAMBIE_ESTO_POR_OTRA_CADENA_LARGA_Y_ALEATORIA

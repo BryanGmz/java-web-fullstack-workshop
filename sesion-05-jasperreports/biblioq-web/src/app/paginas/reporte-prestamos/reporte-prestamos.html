@@ -1,0 +1,49 @@
+<h2 class="mb-3">Reporte de préstamos</h2>
+
+<form class="row g-2 align-items-end mb-3" [formGroup]="filtros" (ngSubmit)="ver()">
+  <div class="col-sm-3">
+    <label class="form-label" for="desde">Desde</label>
+    <input id="desde" type="date" class="form-control" formControlName="desde" />
+  </div>
+  <div class="col-sm-3">
+    <label class="form-label" for="hasta">Hasta</label>
+    <input id="hasta" type="date" class="form-control" formControlName="hasta" />
+  </div>
+  <div class="col-sm-6">
+    <button class="btn btn-primary me-2">Ver</button>
+    <button type="button" class="btn btn-outline-danger" (click)="pdf()">Descargar PDF</button>
+  </div>
+</form>
+<p class="text-muted small">Sin fechas se muestran todos los registros.</p>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (consultado()) {
+  <table class="table table-sm table-striped align-middle">
+    <thead class="table-dark">
+      <tr><th>Fecha</th><th>Socio</th><th>Libro</th><th>Ejemplar</th><th>Estado</th><th class="text-end">Multa</th></tr>
+    </thead>
+    <tbody>
+      @for (f of filas(); track $index) {
+        <tr>
+          <td>{{ f.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ f.socio }}</td>
+          <td>{{ f.libro }}</td>
+          <td>{{ f.ejemplar }}</td>
+          <td>{{ f.estado }}</td>
+          <td class="text-end">{{ f.multa | currency: 'GTQ' : 'symbol-narrow' }}</td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6" class="text-center text-muted">No hay préstamos en ese intervalo</td></tr>
+      }
+    </tbody>
+    <tfoot>
+      <tr class="fw-bold">
+        <td colspan="5">Ejemplares prestados: {{ filas().length }}</td>
+        <td class="text-end">{{ totalMultas() | currency: 'GTQ' : 'symbol-narrow' }}</td>
+      </tr>
+    </tfoot>
+  </table>
+}

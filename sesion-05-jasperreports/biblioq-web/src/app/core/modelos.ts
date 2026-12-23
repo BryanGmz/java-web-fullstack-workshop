@@ -25,3 +25,12 @@ export interface Categoria {
   id: number;
   nombre: string;
 }
+
+export interface FilaPrestamo {
+  fecha: string;
+  socio: string;
+  libro: string;
+  ejemplar: string;
+  estado: string;
+  multa: number;
+}
